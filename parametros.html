@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    // Script Anti-Flicker: Lee localStorage e inyecta la clase antes que el CSS
+    const savedTheme = localStorage.getItem('theme');
+    // Si el tema guardado es 'light', añade la clase 'light-mode' al <html> (o <body>) inmediatamente.
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <title>Simulador de Remuneraciones – Prototipo</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="stylesheet" href="assets/css/modoClaro.css"/>
+   <link rel="stylesheet" href="assets/css/parametros.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Sistema de Remuneraciones</div>
+    <nav class="nav">
+      <a href="index.html">Menú Principal</a>
+      <a href="parametros.html">Indicadores Previsionales</a>
+      <a href="trabajadores.html">Trabajadores</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a class="cta" href="remuneracion.html">Remuneraciones</a>
+        <!-- Botón para cambiar el tema. JavaScript manejará el ícono (sol/luna). -->
+      <button id="theme-toggle" aria-label="Cambiar Tema" class="btn small" title="Cambiar Tema">
+          🌙
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+<h1>Indicadores Previsionales</h1>
+<div class="tabs">
+  <button href="#uf" class="tab ">UF</button>
+  <button href="#afp" class="tab">AFP</button>
+  <button href="#salud" class="tab">Salud</button>
+  <button href="#topes" class="tab">Topes</button>
+</div>
+
+<section class="panel" id="uf">
+  <h2>UF</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Valor UF</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2025-10-21</td>
+        <td>39.546,71</td>
+        <td><span class="badge success">Vigente</span></td>
+        <td><button class="btn small">Establecer vigente</button></td>
+      </tr>
+      <tr>
+        <td>2024-10-21</td>
+        <td>37.959,18</td>
+        <td><span class="badge">Histórico</span></td>
+        <td><button class="btn small">Establecer vigente</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+     <div class="boton">
+       <a href="" class="btn primary">Editar</a>
+       <a href="" class="btn primary">Guardar</a>
+     </div>
+</section>
+
+<section class="panel" id="afp">
+  <h2>Tasa Cotización AFP</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>AFP</th>
+        <th>Cargo del Trabajador</th>
+        <th>Cargo del Empleador</th>
+        <th>Total a Pagar(*)</th>
+        <th>Año Vigencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Capital</td>
+        <td>11,44%</td>
+        <td>0,1%</td>
+        <td>11,54%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Cuprum</td>
+        <td>11,44%</td>
+        <td>0,1%</td>
+        <td>11,54%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Habitat</td>
+         <td>11,27%</td>
+        <td>0,1%</td>
+        <td>11,37%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>PlanVital</td>
+         <td>11,16%</td>
+        <td>0,1%</td>
+        <td>11,26%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>ProVida</td>
+        <td>11,45%</td>
+        <td>0,1%</td>
+        <td>11,55%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Modelo</td>
+        <td>10,58%</td>
+        <td>0,1%</td>
+        <td>10,68%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Uno</td>
+        <td>10,46%</td>
+        <td>0,1%</td>
+        <td>10,56%</td>
+        <td>2025</td>
+      </tr>
+    </tbody>
+  </table>
+   <div class="boton">
+       <a href="" class="btn primary">Editar</a>
+       <a href="" class="btn primary">Guardar</a>
+     </div>
+</section>
+
+<section class="panel" id="salud">
+  <h2>Salud</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Entidad</th>
+        <th>Plan</th>
+        <th>Cotización Obligatoria %</th>
+        <th>Año Vigencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Fonasa</td>
+        <td>Tramo A</td>
+        <td>7%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Fonasa</td>
+        <td>Tramo B</td>
+        <td>7%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Fonasa</td>
+        <td>Tramo C</td>
+        <td>7%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Fonasa</td>
+        <td>Tramo D</td>
+        <td>7%</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>Isapre</td>
+        <td>Plan 1</td>
+        <td>7%</td>
+        <td>2025</td>
+      </tr>
+    </tbody>
+  </table>
+   <div class="boton">
+       <a href="" class="btn primary">Editar</a>
+       <a href="" class="btn primary">Guardar</a>
+     </div>
+</section>
+
+<section class="panel" id="topes">
+  <h2>Rentas Topes Imponibles</h2>
+  <div class="mod-jun">
+    <label>Para afiliados imponible AFP (87,8 UF):<input type="number" placeholder="$ 3.476.675"></label>
+    <label>Para afiliados al IPS (ex INP)(60 UF):<input type="number" placeholder="$ 2.369.139"></label>
+    <label>Para seguro cesantía (131,9 UF:)<input type="number" placeholder="5.222.933"></label>
+    <label>Tope salud (UF)<input type="number" placeholder="87,8"></label>
+    <label>Tope Ley de Accidentes de Trabajo (UF)<input type="number" placeholder="87,8"></label>
+  </div>
+    <div class="boton">
+       <a href="" class="btn primary">Editar</a>
+       <a href="" class="btn primary">Guardar</a>
+     </div>
+</section>
+
+<section class="panel" id="afp">
+  <h2>Seguro de Cesantía</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Contrato</th>
+        <th>Empleador</th>
+        <th>Trabajador</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Plazo Indefinido</td>
+        <td>2,4% R.I.</td>
+        <td>0,6% R. I.</td>
+      </tr>
+      <tr>
+        <td>Plazo Fijo</td>
+        <td>3,0% R.I.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>Plazo Indefinido 11 años o más (*)</td>
+         <td>0,8% R.I.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>Trabajador de Casa Particular(**)</td>
+        <td>0,3% R.I</td>
+        <td>-</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="boton">
+       <a href="" class="btn primary">Editar</a>
+       <a href="" class="btn primary">Guardar</a>
+     </div>
+</section>
+  <a href="index.html" class="btn primary">Volver</a>
+  </main>
+  <footer class="footer">Prototipo EPE1. </footer>
+ <script type="module" src="js/apps.js"></script>
+</body>
+</html>

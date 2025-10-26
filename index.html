@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    // Script Anti-Flicker: Lee localStorage e inyecta la clase antes que el CSS
+    const savedTheme = localStorage.getItem('theme');
+    // Si el tema guardado es 'light', añade la clase 'light-mode' al <html> (o <body>) inmediatamente.
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <title>Simulador de Remuneraciones – Prototipo</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/modoClaro.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Sistema de Remuneraciones</div>
+    <nav class="nav">
+      <a href="index.html">Menú Principal</a>
+      <a href="parametros.html">Indicadores Previsionales</a>
+      <a href="trabajadores.html">Trabajadores</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a class="cta" href="remuneracion.html">Remuneraciones</a>
+   <!-- Botón para cambiar el tema. JavaScript manejará el ícono (sol/luna). -->
+      <button id="theme-toggle" aria-label="Cambiar Tema" class="btn small" title="Cambiar Tema">
+          🌙
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+<h1>Menú Principal</h1>
+<section class="grid">
+  <a class="card " href="remuneracion.html">
+    <h2>Remuneraciones</h2>
+    <p>Crea una nueva liquidación de sueldo</p>
+  </a>
+  <a class="card" href="parametros.html">
+    <h2>Indicadores Previsionales</h2>
+    <p>UF, AFP, Salud, Topes</p>
+  </a>
+  <a class="card" href="trabajadores.html">
+    <h2>Trabajadores</h2>
+    <p>Lista de Trabajadores</p>
+  </a>
+  <a class="card" href="catalogos.html">
+    <h2>Catálogos</h2>
+    <p>Haberes y Descuentos</p>
+  </a>
+</section>
+  </main>
+  <footer class="footer">Prototipo EPE1. </footer>
+  <script type="module" src="js/apps.js"></script>
+</body>
+</html>

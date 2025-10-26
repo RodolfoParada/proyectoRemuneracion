@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    // Script Anti-Flicker: Lee localStorage e inyecta la clase antes que el CSS
+    const savedTheme = localStorage.getItem('theme');
+    // Si el tema guardado es 'light', añade la clase 'light-mode' al <html> (o <body>) inmediatamente.
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <title>Crear Liquidación</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/remuneracion.css" />
+  <link rel="stylesheet" href="assets/css/modoClaro.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Sistama de Remuneraciones</div>
+    <nav class="nav">
+      <a href="index.html">Menú Principal</a>
+      <a href="parametros.html">Indicadores Previsionales</a>
+      <a href="trabajadores.html">Trabajadores</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a class="cta" href="remuneracion.html">Remuneraciones</a>
+      <!-- Botón para cambiar el tema. JavaScript manejará el ícono (sol/luna). -->
+      <button id="theme-toggle" aria-label="Cambiar Tema" class="btn small" title="Cambiar Tema">
+          🌙
+      </button>
+    </nav>
+    
+  </header>
+  <main class="container">
+    <h1>Crea una liquidación de sueldo</h1>
+  <form class="panel form" id="frm-simular" novalidate>
+     <div class="fila-form">
+       <label classs="input-empleador">
+        <span>Empleador&nbsp;:&nbsp;&nbsp;<span>
+        <input type="text" placeholder="Centro Educacional Mariano Latorre" required>
+       </label>
+       <label class="input-mes">
+         <span>Mes-Año&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp; <span>
+         <input type="number" placeholder="Mes-Año" required>
+       </label>
+      </div>
+      <br>
+      <br>
+  <fieldset>
+    <legend>Datos del trabajador</legend>
+     <div class="grid two">
+      <div class="columna-izquierda">
+        <label>Nombre Completo<input type="text" placeholder="Nombre Completo" required></label>
+        <label>RUT
+          <input type="text" placeholder="12.345.678-9" required maxlength="12">
+        </label>
+        <label>Cargo
+            <select required>
+              <option value=""  selected>Seleccione cargo</option>
+              <option value="director">Director(a)</option>
+              <option value="subDirector">Subdirector(a)</option>
+              <option value="inspector">Insperctor(a)</option>
+              <option value="secretaria">Secretaria</option>
+              <option value="administrador">Administrador(a)</option>
+              <option value="contador">Contador(a)</option>
+              <option value="profesor">Profesor(a)</option>
+            </select>
+        </label>
+        <label>Sueldo base (CLP)<input type="number" min="0" step="1000" placeholder="$ 0" required></label>
+      </div>
+      <div class="columna-centro">
+        <label>Tipo Contrato
+            <select required>
+              <option value=""  selected>Seleccione tipo contrato</option>
+              <option value="indefinido">Indefinido</option>
+              <option value="plazoFijo">Plazo Fijo</option>
+              <option value="practica">Práctica</option>
+            </select>
+        </label>
+
+        <label>Inicio de Contrato<input type="date" required></label>
+        
+        <label>Término de Contrato<input type="date" required></label>
+        <label>Días Trabajados
+           <input type="number" min="0" max="31" placeholder="0" id="dias-trabajados"
+             oninput="if(this.value > 31) this.value = 31;">
+        </label>
+      </div>
+      <div class="columna-derecha">
+         <label> Previsión
+            <select required>
+             <option value=""  selected>Seleccione la previsión</option>
+             <option value="capital">Capital (11,44%)</option>
+             <option value="cuprum">Cuprum (11,44%)</option>
+             <option value="habitat">Habitat (11,27)</option>
+             <option value="planvital">PlanVital (11,16%)</option>
+             <option value="provida">ProVida (11,45%)</option>
+             <option value="modelo">Modelo (10,58%)</option>
+             <option value="planvital">Uno (10,46%)</option>
+            </select>     
+        </label>
+        <label>Salud
+           <select required>
+              <option value=""  selected>Seleccione tipo salud</option>
+              <option value="fonasa">Fonasa</option>
+              <option value="isapre">Isapre</option>
+            </select>
+        </label>
+        <label>UF<input type="number" min="0" step="1000" placeholder="$ 39.597,67" required></label>
+       </div>  
+     </div>
+  </fieldset>
+  <section class="Liquidacion">
+   <div class="grid tres">
+     <div class="columna-haberes">
+        <label class="titulos-fijos">
+         <span class="title">HABERES IMPONIBLES</span>
+         <input id="haberesImponibles" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+        <label>
+          <span class="etiqueta-texto">Sueldo Base</span>
+          <input id="sueldoBase" type="number" min="0" step="1000"placeholder="$ 0" required>
+        </label>
+        <label>
+          <span>Gratificación</span>
+          <input id="gratificacion" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+        <label class="titulos-fijos">
+          <span class="title">HABERES NO IMPONIBLES</span>
+          <input id="haberesNoImponibles" type="number" min="0" step="1000"   placeholder="$ 0" required>
+        </label>
+        <label>
+          <span>Colación</span>
+          <input id="colacion" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label> 
+        <label class="total-fijos">
+          <span class="title">TOTAL HABERES</span>
+          <input id="totalHaberes" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+    </div>
+    <div class="columna-descuentos">
+       <label class="titulos-fijos">
+         <span class="title">DESCUENTOS LEGALES</span>
+         <input id="descuentosLegales" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+       <label>
+         <span>Cotiz. Prev. Obligatoria</span>
+         <input id="prevObligatoria" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+       <label>
+         <span>Cotiz. Salud Obligatoria</span>
+         <input id="saludObligatoria" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+       <label>
+         <span>Seguro Cesantía</span>
+         <input id="seguroCesantia" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+       <label class="titulos-fijos">
+         <span class="title">OTROS DESCUENTOS</span>
+         <input id="otrosDescuentos" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+       <label class="total-fijos">
+          <span class="title">TOTAL DESCUENTOS</span>
+          <input id="totalDescuentos" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+     </div>  
+  </div>
+</section>
+  
+
+<section>  
+ <div class="grid four titulos-fijos">
+     <div class="">
+       <label>IMP. PREV./SALUD:
+         <input  id="prevSalud" type="number" min="0" step="1000" placeholder="$ 0" required>
+       </label>
+     </div>
+    <div class="">
+       <label>IMP. CESANTIA
+        <input id="impCesantia" type="number" min="0" step="1000" placeholder="$ 0" required></label> 
+     </div>
+     <div class="">
+        <label>BASE TRIBUTABLE
+          <input id="baseTributable" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+     </div>  
+  </div>
+</section>
+
+
+<section>
+ <div class="grid five total-fijos">
+     <div class="">
+        <label>LIQUIDO A PAGAR
+          <input id="liquidoPagar" type="number" min="0" step="1000" placeholder="$ 0" required>
+        </label>
+     </div>  
+  </div>
+</section>
+
+
+  <div class="actions">
+    <a class="btn primary" href="index.html">Volver</a>
+     <button type="reset" class="btn linpiar">Limpiar</button>
+    <a class="btn primary" href="resumen.html">Crear liquidación</a>
+  </div>
+</form>
+  </main>
+  <footer class="footer">Prototipo EPE1. </footer>
+  <script type="module" src="js/apps.js"></script>
+</body>
+</html>

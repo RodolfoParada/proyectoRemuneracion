@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    // Script Anti-Flicker: Lee localStorage e inyecta la clase antes que el CSS
+    const savedTheme = localStorage.getItem('theme');
+    // Si el tema guardado es 'light', añade la clase 'light-mode' al <html> (o <body>) inmediatamente.
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <title>Sistema de Remuneraciones – Prototipo</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="stylesheet" href="assets/css/modoClaro.css"/>
+  <link rel="stylesheet" href="assets/css/catalogos.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Simulador de Remuneraciones</div>
+    <nav class="nav">
+      <a href="index.html">Menú Principal</a>
+      <a href="parametros.html">Indicadores Previsionales</a>
+      <a href="trabajadores.html">Trabajadores</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a class="cta" href="remuneracion.html">Remuneraciones</a>
+        <!-- Botón para cambiar el tema. JavaScript manejará el ícono (sol/luna). -->
+      <button id="theme-toggle" aria-label="Cambiar Tema" class="btn small" title="Cambiar Tema">
+          🌙
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+<h1>Catálogos</h1>
+<div class="flex">
+  <section class="panel flex-1">
+    <h2>Haberes</h2>
+    <table class="table">
+      <thead><tr><th>Concepto</th><th>Imponible</th><th>No Imponible/ No Tributable</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Sueldo base</td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td><button class="btn small">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Gratificación</td>
+          <td>Sí</td><td>Sí</td>
+          <td><button class="btn small">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Asignación Movilidad</td>
+          <td>Sí</td>
+          <td>No</td>
+          <td><button class="btn small">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Asignación Colación</td>
+          <td>Sí</td>
+          <td>No</td>
+          <td><button class="btn small">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Horas extra</td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td><button class="btn small">Editar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Bono Productividad</td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td><button class="btn small">Editar</button></td>
+        </tr>
+
+      </tbody>
+    </table>
+     <div class="boton">
+        <a href="" class="btn primary">Guardar</a>
+      </div>
+  </section>
+
+  <section class="panel flex-1">
+    <h2>Descuentos</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Tipo</th>
+          <th>Afecta</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+    <tbody>
+      <tr>
+        <td>AFP</td>
+        <td>Legal</td>
+        <td>Base imponible</td>
+        <td>Activo</td>
+        <td><button class="btn small">Editar</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Salud</td>
+        <td>Legal</td>
+        <td>Base imponible</td>
+        <td>Activo</td>
+        <td><button class="btn small">Editar</button></td>
+      </tr>
+      <tr>
+        <td>Impuesto único</td>
+        <td>Legal</td>
+        <td>Base tributable</td>
+        <td>Activo</td>
+        <td><button class="btn small">Editar</button></td>
+      </tr>
+    </tbody>
+    </table>
+      <div class="boton">
+        <a href="" class="btn primary">Guardar</a>
+      </div>
+  </section>
+ 
+</div>
+  
+       <a href="index.html" class="btn primary">Volver</a>
+       
+    
+  </main>
+  <footer class="footer">Prototipo EPE1. </footer>
+  <script type="module" src="js/apps.js"></script>
+</body>
+</html>

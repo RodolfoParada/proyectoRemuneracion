@@ -1,0 +1,15 @@
+/*
+  Añade esta regla a tu CSS. 
+  Usa un valor en píxeles (px) que consideres apropiado para "mt-2"
+  (20px es un buen inicio para una separación clara).
+*/
+
+.boton {
+    /* Aplica un margen superior para separarlo de la tabla */
+    margin-top: 20px; 
+    
+    /* Para centrar o alinear a la derecha los botones (si es necesario) */
+    display: flex; 
+    gap: 10px; /* Espacio entre los botones */
+    justify-content: flex-end; /* Alinea los botones a la derecha (común en formularios) */
+}

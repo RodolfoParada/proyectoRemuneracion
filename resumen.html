@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+    // Script Anti-Flicker: Lee localStorage e inyecta la clase antes que el CSS
+    const savedTheme = localStorage.getItem('theme');
+    // Si el tema guardado es 'light', añade la clase 'light-mode' al <html> (o <body>) inmediatamente.
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <title>Simulador de Remuneraciones – Prototipo</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/resumen.css" />
+  <link rel="stylesheet" href="assets/css/modoClaro.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Simulador de Remuneraciones</div>
+    <nav class="nav">
+      <a href="index.html">Menú Principal</a>
+      <a href="parametros.html">Indicadores Previsionales</a>
+      <a href="trabajadores.html">Trabajadores</a>
+      <a href="catalogos.html">Catálogos</a>
+      <a class="cta" href="remuneracion.html">Remuneraciones</a>
+      <!-- Botón para cambiar el tema. JavaScript manejará el ícono (sol/luna). -->
+      <button id="theme-toggle" aria-label="Cambiar Tema" class="btn small" title="Cambiar Tema">
+          🌙
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+<h1>Historial de remuneraciones</h1>
+<section class="panel">
+  <div class="buscador">
+  <h2>Buscar Registro</h2>
+  <form>
+    <div class="buscador-grid">
+      <label>
+        <span>Buscar por nombre :</span>
+            <input class="buscador" type="text" placeholder="Ej: Juan Fernado Alvárez Pérez">
+      </label>
+
+    </div>
+
+    <div class="buscador-actions">
+      <button type="submit" class="btn-buscar">Buscar</button>
+      <button type="reset" class="btn-limpiar">Limpiar</button>
+    </div>
+  </form>
+</div>
+
+  <h2>Lista de liquidaciones.</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre Trabajador</th>
+        <th>Rut</th>
+        <th>Mes-Año</th>
+        <th>Eliminar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Descargar Liquidacion</th>
+        
+      </tr></thead>
+    <tbody>
+      <tr>
+        <td>Luis Javier Sepulveda Rios</td>
+        <td>111111111-1</td>
+        <td>Oct-2025</td>
+        <td>
+            <button class="btn btn-danger btn-sm eliminar">Eliminar</button>
+            <button class="btn btn-primary btn-sm descargar">Descargar PDF</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Juan Antonios Lagos del Canal</td>
+        <td>222222222-2</td>
+        <td>Oct-2025</td>
+        <td>
+            <button class="btn btn-danger btn-sm eliminar">Eliminar</button>
+            <button class="btn btn-primary btn-sm descargar">Descargar PDF</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Elizabeth Marcela Maldonado Ahumada</td>
+        <td>333333333-3</td>
+        <td>Oct-2025</td>
+        <td>
+            <button class="btn btn-danger btn-sm eliminar">Eliminar</button>
+            <button class="btn btn-primary btn-sm descargar">Descargar PDF</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Juliana Rosa Mercedes del Carmen</td>
+        <td>444444444-4</td>
+        <td>Oct-2025</td>
+        <td>
+            <button class="btn btn-danger btn-sm eliminar">Eliminar</button>
+            <button class="btn btn-primary btn-sm descargar">Descargar PDF</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <a href="remuneracion.html" class="btn primary">Volver</a>
+  </div>
+</section>
+  </main>
+  <footer class="footer">Prototipo EPE1. </footer>
+  <script type="module" src="js/apps.js"></script>
+</body>
+</html>
